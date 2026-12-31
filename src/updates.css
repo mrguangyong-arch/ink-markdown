@@ -1,0 +1,129 @@
+.update-dot:after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.updater {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.update-product,
+.update-auto,
+.update-actions,
+.update-result strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.update-product {
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  color: var(--dim);
+}
+.update-product strong {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.update-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--accent-strong);
+}
+.updater label {
+  font-weight: 600;
+}
+.updater input[type='url'] {
+  width: 100%;
+  padding: 9px 11px;
+  background: var(--base);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  margin: 5px 0 0;
+  outline: none;
+}
+.updater input[type='url']:focus {
+  border-color: var(--accent);
+}
+.updater p {
+  font-size: 12px;
+  color: var(--dim);
+  margin: 6px 0 0;
+}
+.updater .update-auto {
+  font-weight: 400;
+  cursor: pointer;
+  margin: 15px 0;
+}
+.update-auto input {
+  accent-color: var(--accent-strong);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.update-result {
+  padding: 13px 15px;
+  background: var(--soft);
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.update-result strong {
+  font-weight: 600;
+}
+.update-result strong svg {
+  color: var(--accent);
+  flex: none;
+}
+.update-result .update-error svg {
+  color: #d77d39;
+}
+.update-notes {
+  margin-top: 7px;
+  max-height: 16vh;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.updater progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent-strong);
+}
+.update-actions {
+  margin-top: 18px;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.update-actions button {
+  min-height: 33px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  padding: 0 13px;
+}
+.update-actions button:hover:enabled {
+  background: var(--soft);
+}
+.update-actions button.update-primary {
+  background: #306ca9;
+  border-color: #306ca9;
+  color: white;
+}
+.update-actions button.update-primary:hover:enabled {
+  background: #245a91;
+}
+dialog:has(.updater) {
+  overflow: auto;
+  max-height: 92vh;
+}

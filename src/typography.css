@@ -1,0 +1,436 @@
+.prose,
+.editor .cm-content {
+  max-width: var(--paper);
+  width: 100%;
+  margin: 0 auto;
+  user-select: text;
+  font: 400 var(--font-size)/1.6 var(--reader);
+  color: var(--body);
+  overflow-wrap: anywhere;
+  padding: 30px 30px 100px;
+}
+.prose :is(h1, h2, h3, h4, h5, h6),
+.editor :is(.md-h1, .md-h2, .md-h3, .md-h4, .md-h5, .md-h6) {
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: var(--font-size) 0;
+}
+.prose h1,
+.editor .cm-line.md-h1 {
+  font-size: 2.25em;
+  line-height: 1.2;
+  border-bottom: 1px solid var(--line);
+}
+.prose h2,
+.editor .cm-line.md-h2 {
+  font-size: 1.75em;
+  line-height: 1.225;
+  border-bottom: 1px solid var(--line);
+}
+.prose h3,
+.editor .cm-line.md-h3 {
+  font-size: 1.5em;
+  line-height: 1.43;
+}
+.prose h4,
+.editor .cm-line.md-h4 {
+  font-size: 1.25em;
+}
+.prose h5,
+.editor .cm-line.md-h5 {
+  font-size: 1em;
+}
+.prose h6,
+.editor .cm-line.md-h6 {
+  font-size: 1em;
+  color: var(--muted);
+}
+.prose :is(p, ul, ol, blockquote, table) {
+  margin: 0.8em 0;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose a,
+.md-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+.prose img:only-child {
+  display: block;
+}
+.prose .math-block {
+  overflow-x: auto;
+  margin: 0.8em 0;
+  break-inside: avoid;
+}
+.prose .math-block > code {
+  white-space: pre-wrap;
+}
+.prose .katex svg {
+  stroke-width: initial;
+}
+.prose pre.diagram {
+  background: #fff;
+  padding: 12px;
+  white-space: normal;
+}
+.prose pre.diagram code[hidden] {
+  display: none;
+}
+.prose pre.diagram img {
+  display: block;
+  margin: auto;
+}
+.prose .diagram-error {
+  display: block;
+  padding: 8px 10px 0;
+  font: 0.85em/1.5 var(--reader);
+  color: var(--danger);
+}
+.prose .image-placeholder {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+.prose blockquote,
+.editor .cm-line.md-quote {
+  color: var(--muted);
+  padding: 0 15px;
+  border-left: 4px solid var(--quote-border);
+}
+.prose blockquote p:first-child {
+  margin-top: 0;
+}
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+.prose strong,
+.md-strong {
+  font-weight: 700;
+}
+.md-em {
+  font-style: italic;
+}
+.md-del {
+  text-decoration: line-through;
+}
+.prose hr {
+  border: 0;
+  height: 2px;
+  background: var(--edge);
+  margin: 16px 0;
+}
+.prose ul,
+.prose ol {
+  padding-left: 30px;
+}
+.prose li > :is(ul, ol) {
+  margin: 0;
+}
+.prose li.task {
+  list-style: none;
+}
+.task input {
+  margin: 0 0.5em 0 -1.5em;
+  accent-color: var(--muted);
+  width: 14px;
+  height: 14px;
+  vertical-align: -1px;
+  cursor: pointer;
+}
+.task.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.prose table {
+  border-collapse: collapse;
+  max-width: 100%;
+  display: block;
+  overflow: auto;
+}
+.prose td,
+.prose th {
+  border: 1px solid var(--quote-border);
+  padding: 6px 13px;
+  min-width: 80px;
+  text-align: left;
+}
+.prose th {
+  font-weight: 700;
+}
+.prose thead,
+.prose tbody tr:nth-child(even) {
+  background: var(--soft);
+}
+.prose code,
+.md-code {
+  font: 0.9em/1.6 var(--mono);
+  background: var(--code);
+  border: 1px solid var(--code-border);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+.prose :is(h1, h2, h3, h4, h5, h6) code {
+  font-size: inherit;
+}
+.prose pre {
+  position: relative;
+  margin: 15px 0;
+  border-radius: 3px;
+  border: 1px solid var(--code-border);
+  background: var(--soft);
+  overflow: hidden;
+}
+.code-bar {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--soft);
+  font:
+    12px 'Segoe UI',
+    'Microsoft YaHei';
+  color: var(--muted);
+  user-select: none;
+}
+.prose pre:hover .code-bar,
+.code-bar:focus-within {
+  opacity: 1;
+}
+.code-bar button:hover {
+  color: var(--accent);
+}
+.prose pre code {
+  display: block;
+  overflow: auto;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--body);
+}
+.hljs-keyword,
+.hljs-built_in,
+.hljs-tag,
+.hljs-selector-tag {
+  color: #9a459a;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-title {
+  color: var(--accent);
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-attr,
+.hljs-variable {
+  color: #b4654d;
+}
+.hljs-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+.app.dark :is(.hljs-keyword, .hljs-built_in, .hljs-tag, .hljs-selector-tag) {
+  color: #dca6dc;
+}
+.app.dark :is(.hljs-string, .hljs-regexp, .hljs-attr, .hljs-variable) {
+  color: #dda798;
+}
+.edit-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.editor {
+  flex: 1;
+  min-height: 0;
+  user-select: text;
+}
+.editor .cm-editor {
+  height: 100%;
+  outline: none;
+}
+.editor .cm-scroller {
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.editor .cm-content {
+  box-sizing: border-box;
+  min-height: 100%;
+  flex: none;
+  caret-color: var(--accent);
+}
+.editor .cm-line:has(> br:only-child) {
+  line-height: 0.8em;
+}
+.editor .cm-line:has(.inline-photo) {
+  line-height: 0;
+  font-size: 0;
+}
+.editor .cm-line:is(.md-h1, .md-h2, .md-h3, .md-h4, .md-h5, .md-h6) + .cm-line:has(> br:only-child),
+.editor
+  .cm-line:has(> br:only-child):has(+ .cm-line:is(.md-h1, .md-h2, .md-h3, .md-h4, .md-h5, .md-h6)) {
+  line-height: 1em;
+}
+.editor .cm-line .md-prefix {
+  display: inline-block;
+  font: 400 12px/1.4 var(--mono);
+  text-align: right;
+  vertical-align: middle;
+  color: var(--muted);
+  margin-left: -26px;
+  width: 26px;
+  padding-right: 4px;
+}
+.editor .cm-line .md-prefix.long {
+  font-size: 8px;
+  letter-spacing: -1.5px;
+}
+.editor .cm-line .inline-photo {
+  vertical-align: middle;
+  display: inline-block;
+}
+.editor .cm-line {
+  margin: 0;
+  padding: 0;
+}
+.inline-photo {
+  max-width: 100%;
+
+  display: block;
+  cursor: text;
+  margin: 0;
+}
+
+.editor .md-hint {
+  color: var(--muted);
+}
+.editor .cm-cursor {
+  border-left-color: var(--accent);
+  border-left-width: 2px;
+}
+.editor .cm-placeholder {
+  color: var(--muted);
+}
+.editor .cm-gutters {
+  background-color: var(--side);
+  color: var(--muted);
+  border: 0;
+  padding-top: 16px;
+  min-width: 45px;
+}
+.editor .cm-lineNumbers .cm-gutterElement {
+  padding-right: 12px;
+}
+.source .cm-content {
+  font-family: var(--mono);
+  font-size: calc(var(--font-size) - 1px);
+  margin: 0 0 0 20px;
+  max-width: 100%;
+  width: calc(100% - 50px);
+  padding: 16px 30px 100px 0;
+  line-height: 1.8;
+}
+.editor .cm-editor .cm-selectionBackground,
+.editor .cm-editor.cm-focused .cm-selectionBackground {
+  background-color: #668dff42;
+}
+.editor .cm-searchMatch {
+  background: #ffd05875;
+}
+.editor .cm-searchMatch-selected {
+  background: #ff9f3966;
+}
+@media print {
+  @page {
+    size: A4;
+  }
+  body,
+  #root,
+  .app,
+  .workspace,
+  .stage,
+  .paper,
+  .reading {
+    display: block !important;
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+  .sidebar,
+  .topbar,
+  .outline,
+  .status,
+  .toast,
+  .find,
+  dialog,
+  .popover,
+  .code-bar button,
+  .meta {
+    display: none !important;
+  }
+  .app {
+    --base: white;
+    --ink: #111;
+    --body: #222;
+    --text: #333;
+    --dim: #555;
+    --soft: #f4f5f7;
+    --edge: #ddd;
+    --wash: #f3f6ff;
+    --quote-border: #dfe2e5;
+    --line: #eee;
+    --code: #f3f4f4;
+    --code-border: #e7eaed;
+    --accent: #4183c4;
+    --accent-strong: #4183c4;
+    --font-size: 13px !important;
+    color-scheme: light;
+    print-color-adjust: exact;
+  }
+  .prose {
+    padding: 0;
+    width: auto;
+    max-width: none;
+    color: #222;
+  }
+  .prose pre,
+  .prose img,
+  .prose tr,
+  .prose blockquote {
+    break-inside: avoid;
+  }
+  .prose h1,
+  .prose h2,
+  .prose h3 {
+    break-after: avoid;
+  }
+  .prose pre code {
+    white-space: pre-wrap;
+    overflow: visible;
+  }
+  .prose .math-block {
+    overflow: visible;
+  }
+  .prose pre.diagram img {
+    max-height: 235mm;
+    object-fit: contain;
+  }
+  .prose table {
+    display: table;
+    width: 100%;
+    break-inside: avoid;
+    table-layout: fixed;
+  }
+}

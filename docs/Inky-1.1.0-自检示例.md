@@ -1,0 +1,23 @@
+# Inky 1.1.0 自检报告
+
+2026-12-30 19:25:39 +08:00 · Microsoft Windows NT 10.0.26300.0 · 本次运行的自动检查均通过。
+
+源码与发行包分别检查。此命令不会重建发行包，也不能证明成品来自当前源码。NotSigned 表示文件未签名。
+
+| 检查内容 | 结果 | 证据或说明 |
+| --- | --- | --- |
+| 源码类型 | 通过 | pnpm typecheck |
+| 文件操作和 Markdown 解析 | 通过 | pnpm test |
+| 程序及安装包版本 | 通过 | Inky 1.1.0，Windows x64 |
+| 中英文使用说明 | 通过 | 对比项目和免安装版中的两份文档 |
+| 免安装压缩包 | 通过 | 逐个核对压缩包内文件的路径、数量和 SHA-256 |
+| 中文桌面流程 | 通过 | node tests/desktop.mjs --packaged |
+| 英文界面、语言切换和旧配置迁移 | 通过 | node tests/languages.mjs |
+| release/Inky/Inky.exe | 签名状态 | NotSigned |
+| release/Inky-Setup-1.1.0-x64.exe | 签名状态 | NotSigned |
+
+## 本次未覆盖
+
+- 安装与卸载请在干净的测试账户运行 tests/wizard.ps1 和 tests/installer.ps1。
+- 用上一版真实安装创建样本，再覆盖安装新版。核对笔记、附件、设置和失败恢复。模拟旧配置只覆盖其中一部分。
+- 核对更新入口与说明、不同系统版本、高缩放、真实输入法及意外断电恢复。
